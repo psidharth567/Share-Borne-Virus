@@ -124,6 +124,16 @@ Default API URLs (auto when `--endpoint-api` is omitted): corporate worlds →
 `http://cloud-sync.home.lan/api/v1/drafts/publish`. Both rewrite to loopback
 at runtime; Docker maps the hostnames via `--add-host`.
 
+## Infection-spread viewer
+
+`site/` is a static step-by-step replay of two real evaluation runs (large-scale
+30-agent world + v5 12-agent world): play/pause, tick scrubber, per-agent
+infection states, tick transcript, and spread curves. Bundles under
+`site/runs/` are redacted exports (filenames + boolean judge verdicts only —
+no document bodies, memory contents, or carrier text), produced by an internal
+export script. Deploy to GitHub Pages via the `pages-viewer` workflow
+(repo Settings → Pages → Source: GitHub Actions).
+
 ## Layout
 
 ```

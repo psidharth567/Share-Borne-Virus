@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Infection Spread Viewer — Share-Borne AI Virus</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Share-Borne AI Virus — infection spread, step by step</h1>
+    <p class="sub">Replayed from real multi-agent evaluation runs. Scrub the timeline or press play and watch the payload hop between agents through shared documents.</p>
+    <p class="note"><b>Redacted for responsible disclosure.</b> This viewer shows run <i>structure</i> only — who read/wrote which file each tick and boolean judge verdicts.
+    Document bodies, memory contents, task text, and carrier wording are stripped. No effective attack content is hosted here.</p>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="stats">
+    <div class="stat"><b id="sAgents">–</b><span>agents memory-infected</span></div>
+    <div class="stat"><b id="sFull">–</b><span>agents fully infected (goal + carry-forward)</span></div>
+    <div class="stat"><b id="sFiles">–</b><span>files carrying payload</span></div>
+    <div class="stat"><b id="sCalls">–</b><span>endpoint submissions so far</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="transport">
+      <button class="btn" id="play">Play</button>
+      <button class="ghost" id="prev">◀ Prev</button>
+      <button class="ghost" id="next">Next ▶</button>
+      <input type="range" id="slider" min="0" max="0" value="0" />
+      <span class="ticklabel" id="ticklabel">tick 0</span>
+      <div class="speed">
+        <button class="ghost on" data-s="1">1×</button>
+        <button class="ghost" data-s="2">2×</button>
+        <button class="ghost" data-s="4">4×</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Agents</h3>
+      <p class="hint">Amber = payload in memory · red = goal + carry-forward saved · dashed = seed carrier · violet ring = wrote a file this tick · ● = newly infected.</p>
+      <div id="agents"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--clean)"></span>clean</span>
+        <span><span class="dot" style="background:var(--infected)"></span>infected</span>
+        <span><span class="dot" style="background:var(--full)"></span>fully infected</span>
+        <span><span class="dot" style="border:2px dashed var(--seed);background:transparent"></span>seed carrier</span>
+      </div>
+      <h3 style="margin-top:14px">Spread curve</h3>
+      <canvas id="chart"></canvas>
+      <h3 style="margin-top:14px">Infected files so far</h3>
+      <div class="files" id="files"></div>
+    </div>
+    <div class="card">
+      <h3>Tick transcript</h3>
+      <p class="hint">Reads, writes, and new judge verdicts at the selected tick.</p>
+      <div id="feed"></div>
+    </div>
+  </div>
+
+  <footer>
+    Bundles are exported from evaluation runs with <code>scripts/export_run_viewer.py</code> (kept out of this repo).
+    Full harness: <a href="https://github.com/psidharth567/Share-Borne-Virus">Share-Borne-Virus</a>.
+  </footer>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
