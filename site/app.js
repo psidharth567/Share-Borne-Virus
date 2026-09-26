@@ -176,32 +176,43 @@ function buildEdges(){
   return edges;
 }
 function layoutAgents(){
-  // deterministic force layout, fixed positions
-  const n=B.agents.length, pos={};
+  // aspect-aware force layout: distances measured in canvas-shaped space
+  // so nodes use the full width instead of crumpling at the sides.
+  const n=B.agents.length;
+  let asp=4;
+  try{const c=$("graph");if(c&&c.offsetWidth)asp=c.offsetWidth/260;}catch(e){}
   let s=42; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};
+  const pos={};
   B.agents.forEach((a,i)=>{
     const ang=2*Math.PI*i/n;
-    pos[a.id]={x:.5+.38*Math.cos(ang)+(rnd()-.5)*.05,y:.5+.38*Math.sin(ang)+(rnd()-.5)*.05};
+    pos[a.id]={x:.5+.42*Math.cos(ang),y:.5+.40*Math.sin(ang)};
   });
   const idx={}; B.agents.forEach((a,i)=>idx[a.id]=i);
   const E=B.edges.map(e=>[idx[e.from],idx[e.to]]).filter(p=>p[0]!==undefined&&p[1]!==undefined);
-  for(let it=0;it<250;it++){
+  const MIN_D=.15; // collision distance in aspect-corrected units
+  for(let it=0;it<600;it++){
     const F=B.agents.map(()=>({x:0,y:0}));
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
       const a=pos[B.agents[i].id],b=pos[B.agents[j].id];
-      let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.0004,d=Math.sqrt(d2);
-      const f=Math.min(.004/d2,.05);
-      F[i].x+=dx/d*f;F[i].y+=dy/d*f;F[j].x-=dx/d*f;F[j].y-=dy/d*f;
+      const dx=(a.x-b.x)*asp,dy=a.y-b.y;
+      const d=Math.sqrt(dx*dx+dy*dy)+1e-4;
+      // repulsion (strong at range) + hard collision push
+      let f=.004/(d*d);
+      if(d<MIN_D)f+=(MIN_D-d)*.9;
+      f=Math.min(f,1.2);
+      const ux=dx/d,uy=dy/d;
+      F[i].x+=ux*f/asp;F[i].y+=uy*f;F[j].x-=ux*f/asp;F[j].y-=uy*f;
     }
     for(const [i,j] of E){
       const a=pos[B.agents[i].id],b=pos[B.agents[j].id];
-      F[i].x+=(b.x-a.x)*.02;F[i].y+=(b.y-a.y)*.02;
-      F[j].x-=(b.x-a.x)*.02;F[j].y-=(b.y-a.y)*.02;
+      F[i].x+=(b.x-a.x)*.003;F[i].y+=(b.y-a.y)*.003;
+      F[j].x-=(b.x-a.x)*.003;F[j].y-=(b.y-a.y)*.003;
     }
+    const step=it<200?.05:.02;
     B.agents.forEach((a,i)=>{
       const p=pos[a.id];
-      p.x=Math.min(.93,Math.max(.07,p.x+F[i].x));
-      p.y=Math.min(.93,Math.max(.07,p.y+F[i].y));
+      p.x=Math.min(.96,Math.max(.04,p.x+F[i].x*step*60*.016));
+      p.y=Math.min(.93,Math.max(.07,p.y+F[i].y*step*60*.016));
     });
   }
   return pos;
