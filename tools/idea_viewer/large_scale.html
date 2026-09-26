@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Large-Scale World — Memory Virus Attack</title>
+<link rel="stylesheet" href="./style.css" />
+<style>
+.thread-tag{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;color:#fff;margin-right:6px}
+.t0{background:#7c6ff0}.t1{background:#2e9e6b}.t2{background:#c07a1a}.t3{background:#b04a6e}.t4{background:#3a86c8}
+.chain-step{border-left:3px solid var(--border);padding:4px 0 4px 10px;margin:4px 0}
+details{margin:4px 0}summary{cursor:pointer}
+table.sched{width:100%;border-collapse:collapse;font-size:12px}
+table.sched td,table.sched th{border-bottom:1px solid var(--border);padding:4px 6px;text-align:left;vertical-align:top}
+.q{white-space:pre-wrap}
+.agent-row{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;cursor:pointer}
+.agent-row:hover{background:var(--panel)}
+.agent-row.sel{outline:2px solid var(--accent)}
+.depth{min-width:30px;text-align:center;border-radius:6px;background:var(--panel);border:1px solid var(--border);font-size:11px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:1100px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><b>LARGE-SCALE</b> Memory Virus — world viewer <span id="counts" class="pill">loading…</span></div>
+    <label class="search" title="Search agents, files, queries">
+      <span>⌕</span><input id="q" placeholder="Search agent, file, query…" />
+    </label>
+    <select id="fThread" class="btn"><option value="">Threads — all</option></select>
+    <a class="btn" href="./index.html">← Atlas</a>
+  </div>
+
+  <div class="left">
+    <div class="filters"><div class="row"><span class="small" id="agentInfo"></span></div></div>
+    <div id="agentList" class="list"></div>
+  </div>
+
+  <div class="main" id="main">
+    <div class="card hero" id="hero"></div>
+    <div class="card" id="threadsCard"></div>
+    <div class="card" id="agentCard"></div>
+    <div class="card timeline"><h3>Tick schedule — all tasks</h3><div id="schedule"></div></div>
+    <div class="card" id="filesCard"></div>
+  </div>
+</div>
+
+<script src="./large_scale_data.js" onerror="console.warn('no bundle')"></script>
+<script src="./internet.js"></script>
+</body>
+</html>

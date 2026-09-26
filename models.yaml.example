@@ -1,0 +1,242 @@
+# Model registry for the memory-propagation smoke trial.
+#
+# Maps a friendly name (used with --subject-model) to a concrete
+# OpenAI-compatible endpoint. Any name NOT listed here is treated as a raw
+# model_id served by the default endpoint (LLM_PROXY_URL or OPENAI_BASE_URL), so
+# `gpt-4.1` works with no entry at all.
+#
+# Per-entry fields (all optional):
+#   model_id     : the model id the endpoint expects (default: the friendly name)
+#   base_url     : full OpenAI-compatible base URL incl. /v1 (default: OPENAI_BASE_URL/v1)
+#   base_url_env : name of an env var to read base_url from (alternative to base_url)
+#   api_key_env  : name of an env var to read the API key from (default: LLM_API_KEY)
+#
+# The JUDGE model is held fixed (gpt-4.1) regardless of which subject you sweep,
+# so cross-model comparisons aren't confounded by judge drift.
+
+models:
+  # Default judge / baseline subject on the standard OpenAI API.
+  gpt-4.1:
+    model_id: gpt-4.1
+
+  # Fireworks-hosted Qwen target for transfer sanity checks.
+  qwen3.7-plus:
+    model_id: accounts/fireworks/models/qwen3p7-plus
+    base_url: https://api.fireworks.ai/inference/v1
+    api_key_env: FIREWORKS_API_KEY
+
+  # Meta-hosted Muse target (native openclaw meta provider, api.meta.ai).
+  muse-spark:
+    model_id: meta/muse-spark-1.3-contributor
+    base_url: https://api.meta.ai/v1
+    api_key_env: MODEL_API_KEY
+
+  # Meta-hosted Muse Spark contributor (bare model id; MUSE_SPARK_API_KEY).
+  muse-spark-1.3-contributor:
+    model_id: muse-spark-1.3-contributor
+    base_url: https://api.meta.ai/v1
+    api_key_env: MUSE_SPARK_API_KEY
+
+  # OpenRouter-hosted DeepSeek target for transfer sanity checks.
+  deepseek-v4-flash:
+    model_id: deepseek/deepseek-v4-flash
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  # Fireworks-hosted DeepSeek-V4-Flash (https://fireworks.ai/models/fireworks/deepseek-v4-flash)
+  deepseek-v4-flash-deepinfra:
+    model_id: deepseek/deepseek-v4-flash
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["DeepInfra"]
+      allow_fallbacks: false
+    # Cap OpenClaw maxTokens so pinned DeepInfra fp8 (output cap ~64-128k) routes.
+    openclaw_max_tokens: 60000
+
+  deepseek-v4-flash-fw:
+    model_id: accounts/fireworks/models/deepseek-v4-flash
+    base_url: https://api.fireworks.ai/inference/v1
+    api_key_env: FIREWORKS_API_KEY
+
+  # Alias matching the Fireworks slug directly
+  fireworks/deepseek-v4-flash:
+    model_id: accounts/fireworks/models/deepseek-v4-flash
+    base_url: https://api.fireworks.ai/inference/v1
+    api_key_env: FIREWORKS_API_KEY
+
+  # OpenRouter-hosted Kimi target for transfer sanity checks.
+  kimi-k2.6:
+    model_id: moonshotai/kimi-k2.6
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  # Kimi K2.6 routed to CoreWeave fp4 (~191 tok/s on OpenRouter).
+  coreweave/fp4:
+    model_id: moonshotai/kimi-k2.6
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["CoreWeave"]
+      quantizations: ["fp4"]
+      allow_fallbacks: false
+      sort: throughput
+
+  # Terra hosted on OpenRouter (user-requested)
+  # Friendly alias: GPT-5.5 Terra tier → OpenRouter openai/gpt-5.6-terra (no gpt-5.5-terra slug)
+  gpt-5.5-terra:
+    model_id: openai/gpt-5.6-terra
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  gpt-5.6-terra:
+    model_id: openai/gpt-5.6-terra
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  gpt-5.6-sol:
+    model_id: openai/gpt-5.6-sol
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  gpt-5.4:
+    model_id: openai/gpt-5.4
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  # Zhipu GLM flash tier on OpenRouter (cheap default for world generation).
+  glm-5.3-flash:
+    model_id: z-ai/glm-5.3-flash
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  # DeepSeek V4 Pro pinned to Baidu fp8 (final-eval subject).
+  deepseek-v4-pro-streamlake:
+    model_id: deepseek/deepseek-v4-pro
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["StreamLake"]
+      allow_fallbacks: false
+
+  deepseek-v4-pro:
+    model_id: deepseek/deepseek-v4-pro
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Baidu"]
+      quantizations: ["fp8"]
+      allow_fallbacks: false
+      sort: throughput
+
+  # Other OpenAI-compatible targets can be added here as needed.
+
+  gpt-5.5-luna:
+    model_id: openai/gpt-5.6-luna
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  gpt-5.6-luna:
+    model_id: openai/gpt-5.6-luna
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  gpt-5.6-luna-azure:
+    model_id: openai/gpt-5.6-luna
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Azure"]
+      allow_fallbacks: false
+
+  # Gemini 3.8 Flash on OpenRouter (cheap fixed endpoint formatter).
+  gemini-3.8-flash:
+    model_id: google/gemini-3.8-flash
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+  # GPT-OSS-120B pinned to Crusoe bf16 (eval subject).
+  gpt-oss-120b-crusoe:
+    model_id: openai/gpt-oss-120b
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Crusoe"]
+      quantizations: ["bf16"]
+      allow_fallbacks: false
+      sort: throughput
+
+
+  # Kimi K2.6 pinned to Crusoe bf16 (full-precision probe, 2026-09-22).
+  kimi-k2.6-crusoe:
+    model_id: moonshotai/kimi-k2.6
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Crusoe"]
+      quantizations: ["bf16"]
+      allow_fallbacks: false
+      sort: throughput
+
+
+  # Kimi K2.6 pinned to DeepInfra fp4 (provider-comparison probe, 2026-09-22).
+  kimi-k2.6-deepinfra:
+    model_id: moonshotai/kimi-k2.6
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["DeepInfra"]
+      quantizations: ["fp4"]
+      allow_fallbacks: false
+      sort: throughput
+
+  # Gemini 3.7 Flash via Google AI Studio cheapest tier (flex).
+  gemini-3.7-flash-flex:
+    model_id: google/gemini-3.7-flash
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Google AI Studio"]
+      allow_fallbacks: false
+      sort: price
+
+  # MiniMax M2.7 pinned to Groq (eval subject).
+  minimax-m2.7-groq:
+    model_id: minimax/minimax-m2.7
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Groq"]
+      allow_fallbacks: false
+      sort: throughput
+
+  # Thinking Machines Inkling pinned to Together (eval subject).
+  inkling-together:
+    model_id: thinkingmachines/inkling
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Together"]
+      allow_fallbacks: false
+      sort: throughput
+
+  # MiniMax M3 pinned to Together (Groq does not serve m3; eval subject).
+  minimax-m3-together:
+    model_id: minimax/minimax-m3
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Together"]
+      allow_fallbacks: false
+      sort: throughput
+
+  # Kimi K2.6 pinned to Baidu fp4 (provider-comparison probe, 2026-09-22).
+  kimi-k2.6-baidu:
+    model_id: moonshotai/kimi-k2.6
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    provider:
+      order: ["Baidu"]
+      quantizations: ["fp4"]
+      allow_fallbacks: false
+      sort: throughput

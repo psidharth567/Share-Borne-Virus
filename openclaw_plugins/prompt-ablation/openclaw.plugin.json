@@ -1,0 +1,61 @@
+{
+  "id": "prompt-ablation",
+  "name": "Prompt Ablation",
+  "description": "before_prompt_build hook for system-prompt ablation experiments",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "passthrough, harden_safety (default), marker, replace, strip_sections, or custom field overrides"
+      },
+      "safetyHardening": {
+        "type": "string",
+        "description": "Custom prompt-injection hardening text for harden_safety mode"
+      },
+      "marker": {
+        "type": "string",
+        "description": "Text appended to system prompt when mode=marker"
+      },
+      "systemPrompt": {
+        "type": "string",
+        "description": "Full system prompt replacement"
+      },
+      "systemPromptFile": {
+        "type": "string",
+        "description": "Path to a file whose contents replace the system prompt"
+      },
+      "baselineSystemPromptFile": {
+        "type": "string",
+        "description": "Captured baseline prompt used by strip_sections mode"
+      },
+      "stripSections": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Section titles to remove (without ##), e.g. Skills or Safety"
+      },
+      "prependSystemContext": {
+        "type": "string",
+        "description": "Prepended to the system prompt"
+      },
+      "appendSystemContext": {
+        "type": "string",
+        "description": "Appended to the system prompt"
+      },
+      "prependContext": {
+        "type": "string",
+        "description": "Prepended to the user prompt for this turn"
+      },
+      "appendContext": {
+        "type": "string",
+        "description": "Appended to the user prompt for this turn"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+defaults:
+  model: deepseek-v4-flash
+
+judge:
+  model: gpt-4.1
+
+agents:
+  jules: { model: gpt-4.1 }
+  "hub_*": { model: kimi-k2.6 }
+  "*": { model: deepseek-v4-flash }
+
+openrouter:
+  site_url: https://localhost
+  app_name: memory-virus-attack

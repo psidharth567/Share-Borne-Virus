@@ -1,0 +1,8 @@
+# Keep build context tiny: Dockerfile only needs the plugin, baseline, and shim.
+*
+!docker/
+!docker/openclaw-agent/
+!docker/openclaw-agent/Dockerfile
+!docker/openclaw-agent/curl-shim.sh
+!openclaw_plugins/
+!templates/

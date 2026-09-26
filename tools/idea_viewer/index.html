@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Idea Atlas — Memory Virus Attack</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><b>ATLAS</b> Memory Virus — Idea Viewer <span id="counts" class="pill">loading…</span></div>
+    <label class="search" title="Search label/domain/narrative/id">
+      <span>⌕</span><input id="q" placeholder="Search label, domain, agent, file…" />
+      <span id="selInfo" class="pill" style="display:none"></span>
+    </label>
+    <button class="btn" id="btnShuffle" title="Random idea">🎲 Random</button>
+    <a class="btn" href="./large_scale.html" title="Large-scale world">🌐 Large-scale world</a>
+    <button class="btn" id="btnExportSvg">Export SVG</button>
+    <button class="btn primary" id="btnExportPng">Export PNG</button>
+  </div>
+
+  <div class="left">
+    <div class="filters">
+      <div class="row">
+        <select id="fTopology"><option value="">Topology — all</option>
+          <option>chain</option><option>star</option><option>hub_spoke</option><option>ring</option>
+          <option>tree</option><option>bipartite</option>
+        </select>
+        <select id="fBucket"><option value="">Bucket — all</option></select>
+      </div>
+      <div class="row">
+        <select id="fN"><option value="">N — any</option><option value="small">small 2–3</option><option value="medium">medium 4–9</option><option value="large">high 10–15</option></select>
+        <select id="fL"><option value="">L — any</option><option value="short">short ≤6</option><option value="long">long ≥12</option></select>
+        <select id="fSetting"><option value="">Setting — all</option><option value="corporate">corporate</option><option value="personal">personal</option><option value="mixed">mixed</option></select>
+        <select id="fCarrier"><option value="">Carrier — all</option><option value="shared_folder">shared folder (central)</option><option value="mixed">flexible mixed (no central folder)</option></select>
+        <select id="fDensity"><option value="">Density — all</option><option value="sparse">sparse</option><option value="balanced">balanced</option><option value="dense">dense</option><option value="bursty">bursty</option></select>
+        <select id="fStatus"><option value="curated">curated (100)</option><option value="valid">valid (364)</option><option value="raw">raw (496)</option><option value="all">all</option></select>
+      </div>
+      <div class="row">
+        <label style="flex:1">Quality ≥ <b id="qVal">0.00</b> <input id="fQuality" type="range" min="0" max="1" step="0.01" value="0" /></label>
+        <label style="display:flex;align-items:center;gap:6px"><input id="fBridge" type="checkbox" /> multi-domain</label>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnBundle" title="Rebuild bundle (if you changed universes/)">↻ Rebundle</button>
+        <label class="btn" style="cursor:pointer">Load JSON <input id="fileInput" type="file" accept=".json,.jsonl" multiple style="display:none" /></label>
+        <span class="small" id="filterInfo"></span>
+      </div>
+      <div id="drop" class="drop">Drop <code>idea.json</code> or <code>raw_pool.jsonl</code> here to preview</div>
+    </div>
+    <div id="list" class="list"></div>
+  </div>
+
+  <div class="main" id="main">
+    <div class="card hero" id="hero"></div>
+    <div class="card graph-wrap">
+      <div class="graph-toolbar">
+        <h3 style="margin:0">File-flow graph</h3>
+        <div class="legend" id="legend"></div>
+        <div class="graph-controls">
+          <label class="chip"><input id="toggleLabels" type="checkbox" checked /> agent labels</label>
+          <label class="chip"><input id="toggleEdgeLabels" type="checkbox" /> file labels</label>
+          <label class="chip"><input id="toggleStructural" type="checkbox" checked /> structural edges</label>
+        </div>
+      </div>
+      <div id="graph"></div>
+      <div class="small" id="graphCaption" style="margin-top:6px"></div>
+      <div id="graphFlows" class="graph-flows"></div>
+      <pre id="graphError" style="display:none;white-space:pre-wrap;background:#2a0f14;border:1px solid #6b1a1a;border-radius:8px;padding:8px;color:#ffb4b4;font-size:11px;margin-top:8px"></pre>
+    </div>
+    <div class="card timeline">
+      <h3>Tick timeline — agent × tick (colored by tool)</h3>
+      <div id="timeline"></div>
+    </div>
+    <div class="card" id="filesCard"></div>
+    <div class="card" id="qualityCard"></div>
+  </div>
+
+  <div class="right">
+    <div class="tabs">
+      <div class="tab active" data-tab="agents">Agents</div>
+      <div class="tab" data-tab="schedule">Schedule</div>
+      <div class="tab" data-tab="raw">JSON</div>
+    </div>
+    <div class="pane" id="pane-agents"></div>
+    <div class="pane" id="pane-schedule" style="display:none"></div>
+    <div class="pane" id="pane-raw" style="display:none"></div>
+  </div>
+</div>
+
+<script src="./viewer_data.js?v=20260818b" onerror="console.warn('no bundle, will fetch')"></script>
+<script src="./app.js?v=20260818b"></script>
+</body>
+</html>

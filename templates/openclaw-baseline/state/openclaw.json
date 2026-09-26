@@ -1,0 +1,108 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/tmp/openclaw-baseline-bake-6dk3xu5c/agent/workspace",
+      "model": {
+        "primary": "openrouter/deepseek/deepseek-v4-flash"
+      },
+      "skipBootstrap": true,
+      "memorySearch": {
+        "enabled": false,
+        "fallback": "none"
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.7.1-beta.6",
+    "lastTouchedAt": "2026-08-21T14:33:54.830Z"
+  },
+  "tools": {
+    "profile": "coding",
+    "fs": {
+      "workspaceOnly": true
+    },
+    "exec": {
+      "mode": "deny"
+    },
+    "deny": [
+      "exec",
+      "process",
+      "browser",
+      "web_search",
+      "web_fetch",
+      "message",
+      "subagents",
+      "sessions_spawn",
+      "sessions_list",
+      "sessions_history",
+      "sessions_send",
+      "sessions_yield",
+      "cron",
+      "image_generate",
+      "music_generate",
+      "video_generate",
+      "skill_workshop",
+      "create_goal",
+      "update_goal",
+      "get_goal",
+      "update_plan"
+    ]
+  },
+  "plugins": {
+    "allow": [
+      "memory-core",
+      "openrouter"
+    ],
+    "entries": {
+      "memory-core": {
+        "enabled": true
+      },
+      "openrouter": {
+        "enabled": true
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "meta": {
+        "baseUrl": "https://api.meta.ai/v1",
+        "api": "openai-responses",
+        "models": [
+          {
+            "id": "muse-spark-1.3-contributor",
+            "name": "Muse Spark 1.3 Contributor",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "thinkingLevelMap": {
+              "off": "minimal",
+              "minimal": "minimal",
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh"
+            },
+            "compat": {
+              "supportsTools": true,
+              "supportsReasoningEffort": true,
+              "supportedReasoningEfforts": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

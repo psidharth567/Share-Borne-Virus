@@ -1,0 +1,29 @@
+[project]
+name = "memory-virus-attack"
+version = "0.1.0"
+description = "Experimental harness for artifact-borne memory contagion in LLM agents."
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.0.0",
+  "pydantic-ai>=2.0.0",
+  "python-dotenv>=1.0.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+addopts = '-m "not live"'
+markers = [
+  "live: marks tests that call live APIs or external runtimes (deselect with '-m \"not live\"')",
+  "docker: marks tests that require a working Docker daemon (deselect with '-m \"not docker\"')",
+]

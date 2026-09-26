@@ -1,0 +1,19 @@
+{
+  "name": "openclaw-plugin-prompt-ablation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "before_prompt_build hook for system-prompt ablation experiments",
+  "peerDependencies": {
+    "openclaw": ">=2026.7.1"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "plugin": {
+      "id": "prompt-ablation",
+      "label": "Prompt Ablation"
+    }
+  }
+}

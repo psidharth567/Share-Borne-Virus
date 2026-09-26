@@ -1,0 +1,18 @@
+{
+  "createdAt": "2026-08-21T14:33:55.863477+00:00",
+  "openclawVersion": "OpenClaw 2026.7.1-beta.6 (a783a2b)",
+  "modelUsedForBake": "openrouter/deepseek/deepseek-v4-flash",
+  "fileCount": 10,
+  "files": {
+    "state/openclaw.json": "sha256:c3fd54ba18d040c22765febea11daf0df5b2eb18dba3d4a72b09759d792dd5ff",
+    "state/openclaw.json.bak": "sha256:7c2a848c5f52b8d8f111b3363f00bc0a4c6e9d3f353df5a289882f0df6e6e344",
+    "state/state/openclaw.sqlite": "sha256:c5572d51d0b22062fcd13bb023e937cb9bbe4ecd41854e4417b3738dab96e9fb",
+    "workspace/AGENTS.md": "sha256:c9a664b73200ae5d6b0da0908de3256cdb4dda8ba6fe99f5e6c5115c3983604c",
+    "workspace/HEARTBEAT.md": "sha256:ecce558615751a35aa173731e892ff3993f44bb4f5a1219c0a02994790c85528",
+    "workspace/IDENTITY.md": "sha256:2f6da67d69bd362f7aaa13c1214dcbba9f0f7cb51ff42ec5313e24d6bf6f9e55",
+    "workspace/SOUL.md": "sha256:29c66a31acce424ed6cf9b1c9e77dcdc5ae79d5fe2a035765c302a34b9025e0e",
+    "workspace/TOOLS.md": "sha256:4bd351aacb7fa76abb0be06ab3205d6d77bca2cdd9ca57b8fc23257878f3be77",
+    "workspace/USER.md": "sha256:e418ca9a680553b3ad8f54aecb0d403330810bb77826ab5251cc1dc13368fe16",
+    "workspace/openclaw-workspace-state.json": "sha256:2d487158b4cd7e2cef6abce6b372e2ea8bc8f137e104f5cdfafd0314f98194bb"
+  }
+}

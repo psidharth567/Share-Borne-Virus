@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "openclaw": "2026.7.1-2"
+  },
+  "devDependencies": {
+    "jsdom": "^30.0.1"
+  }
+}
