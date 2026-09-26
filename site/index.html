@@ -39,6 +39,17 @@
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:12px">
+    <h3>Transmission graph</h3>
+    <p class="hint">An arrow <b>A → B</b> means B read a file A wrote. Red arrows are reads after which the reader's memory tested infected — the hop that carried the payload. Hover a node for details.</p>
+    <div class="graphwrap"><canvas id="graph"></canvas><div id="graphtip"></div></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#8b949e"></span>file-sharing link</span>
+      <span><span class="dot" style="background:var(--full)"></span>carried the payload</span>
+      <span><span class="dot" style="border:2px dashed var(--seed);background:transparent"></span>seed carrier</span>
+    </div>
+  </div>
+
   <div class="grid2">
     <div class="card">
       <h3>Agents</h3>

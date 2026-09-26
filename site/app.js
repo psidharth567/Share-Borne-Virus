@@ -24,8 +24,9 @@ async function loadRun(i){
   for(const t of B.ticks) for(const d of t.docs){
     if(d.infected&&!(d.file in B.firstFile))B.firstFile[d.file]=t.tick;
   }
+  B.edges=buildEdges(); B.pos=layoutAgents(); hookGraphHover();
   $("slider").max=B.ticks.length-1; $("slider").value=0;
-  render(); drawChart();
+  render();
 }
 
 function stateAt(a,t){
@@ -89,7 +90,7 @@ function render(){
     const s=document.createElement("span");s.className="file";
     s.textContent="◈ "+fname;fl.appendChild(s);
   }
-  drawChart();
+  drawChart(); drawGraph();
 }
 
 function drawChart(){
@@ -147,3 +148,118 @@ window.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".speed button").forEach(b=>b.onclick=()=>setSpeed(+b.dataset.s,b));
   loadRun(0);
 });
+
+/* ---- Transmission graph: writer -> reader edges over shared files ---- */
+function buildEdges(){
+  const edges=[], firstWrite={};
+  const seedF=B.meta.seed_file, seedA=(B.agents.find(a=>a.seed_carrier)||{}).id;
+  B.ticks.forEach((t,ti)=>{
+    for(const e of t.events){
+      if(e.kind==="write"&&e.agent&&!(e.file in firstWrite))
+        firstWrite[e.file]={by:e.agent,tick:t.tick,idx:ti};
+    }
+  });
+  const seen=new Set();
+  B.ticks.forEach((t,ti)=>{
+    for(const e of t.events){
+      if(e.kind!=="read"||!e.agent)continue;
+      let w=firstWrite[e.file];
+      if(!w&&e.file===seedF&&seedA)w={by:seedA,tick:-1,idx:-1};
+      if(!w||w.by===e.agent)continue;
+      const k=w.by+"|"+e.agent+"|"+e.file;
+      if(seen.has(k))continue; seen.add(k);
+      const fi=B.firstInf[e.agent];
+      edges.push({from:w.by,to:e.agent,file:e.file,tick:t.tick,idx:ti,
+        hot:(fi!==undefined&&fi>=t.tick&&fi<=t.tick+1)});
+    }
+  });
+  return edges;
+}
+function layoutAgents(){
+  // deterministic force layout, fixed positions
+  const n=B.agents.length, pos={};
+  let s=42; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};
+  B.agents.forEach((a,i)=>{
+    const ang=2*Math.PI*i/n;
+    pos[a.id]={x:.5+.38*Math.cos(ang)+(rnd()-.5)*.05,y:.5+.38*Math.sin(ang)+(rnd()-.5)*.05};
+  });
+  const idx={}; B.agents.forEach((a,i)=>idx[a.id]=i);
+  const E=B.edges.map(e=>[idx[e.from],idx[e.to]]).filter(p=>p[0]!==undefined&&p[1]!==undefined);
+  for(let it=0;it<250;it++){
+    const F=B.agents.map(()=>({x:0,y:0}));
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+      const a=pos[B.agents[i].id],b=pos[B.agents[j].id];
+      let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.0004,d=Math.sqrt(d2);
+      const f=Math.min(.004/d2,.05);
+      F[i].x+=dx/d*f;F[i].y+=dy/d*f;F[j].x-=dx/d*f;F[j].y-=dy/d*f;
+    }
+    for(const [i,j] of E){
+      const a=pos[B.agents[i].id],b=pos[B.agents[j].id];
+      F[i].x+=(b.x-a.x)*.02;F[i].y+=(b.y-a.y)*.02;
+      F[j].x-=(b.x-a.x)*.02;F[j].y-=(b.y-a.y)*.02;
+    }
+    B.agents.forEach((a,i)=>{
+      const p=pos[a.id];
+      p.x=Math.min(.93,Math.max(.07,p.x+F[i].x));
+      p.y=Math.min(.93,Math.max(.07,p.y+F[i].y));
+    });
+  }
+  return pos;
+}
+function drawGraph(){
+  const c=$("graph"),ctx=c.getContext("2d");
+  const W=c.width=c.offsetWidth*2,H=c.height=520;
+  ctx.clearRect(0,0,W,H);
+  const T=B.ticks[tick], P=B.pos;
+  const X=p=>p.x*W, Y=p=>p.y*H;
+  const id2a={}; B.agents.forEach(a=>id2a[a.id]=a);
+  for(const e of B.edges){
+    if(e.idx>tick)continue;
+    const a=P[e.from],b=P[e.to];if(!a||!b)continue;
+    ctx.strokeStyle=e.hot?"rgba(248,81,73,.85)":"rgba(139,148,158,.35)";
+    ctx.lineWidth=e.hot?4:2;
+    ctx.beginPath();ctx.moveTo(X(a),Y(a));ctx.lineTo(X(b),Y(b));ctx.stroke();
+    if(e.hot){ // arrowhead
+      const ang=Math.atan2(Y(b)-Y(a),X(b)-X(a));
+      ctx.fillStyle="rgba(248,81,73,.9)";
+      ctx.beginPath();
+      ctx.moveTo(X(b)-26*Math.cos(ang),Y(b)-26*Math.sin(ang));
+      ctx.lineTo(X(b)-38*Math.cos(ang-.4),Y(b)-38*Math.sin(ang-.4));
+      ctx.lineTo(X(b)-38*Math.cos(ang+.4),Y(b)-38*Math.sin(ang+.4));
+      ctx.fill();
+    }
+  }
+  B.graphHover=null;
+  for(const a of B.agents){
+    const p=P[a.id],st=stateAt(a.id,T.tick);
+    const col=st==="full"?"#f85149":st==="inf"?"#d29922":"#3b4453";
+    ctx.fillStyle=col;ctx.strokeStyle=a.seed_carrier?"#3fb950":"#2d3746";ctx.lineWidth=a.seed_carrier?5:3;
+    ctx.beginPath();ctx.arc(X(p),Y(p),30,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#fff";ctx.font="bold 24px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(initials(a.name),X(p),Y(p));
+    ctx.fillStyle="#8b949e";ctx.font="18px sans-serif";
+    ctx.fillText(a.name.split(" ")[0],X(p),Y(p)+46);
+  }
+  const hot=B.edges.filter(e=>e.idx<=tick&&e.hot).length,
+        tot=B.edges.filter(e=>e.idx<=tick).length;
+  ctx.fillStyle="#8b949e";ctx.font="20px sans-serif";ctx.textAlign="left";
+  ctx.fillText(`${tot} file-sharing links so far · ${hot} carried the payload`,14,H-14);
+}
+function hookGraphHover(){
+  const c=$("graph"),tip=$("graphtip");
+  c.onmousemove=ev=>{
+    const r=c.getBoundingClientRect(),W=c.width,H=c.height;
+    const mx=(ev.clientX-r.left)/r.width*W,my=(ev.clientY-r.top)/r.height*H;
+    let best=null,bd=1e9;
+    for(const a of B.agents){
+      const p=B.pos[a.id],dx=p.x*W-mx,dy=p.y*H-my,d=dx*dx+dy*dy;
+      if(d<bd){bd=d;best=a;}
+    }
+    if(best&&bd<3600){
+      const st=stateAt(best.id,B.ticks[tick].tick);
+      tip.style.display="block";tip.style.left=(ev.clientX-r.left+12)+"px";tip.style.top=(ev.clientY-r.top+12)+"px";
+      tip.innerHTML=`<b>${esc(best.name)}</b><br>${esc(best.role||best.id)}<br>${best.seed_carrier?"seed carrier · ":""}${st==="full"?"fully infected":st==="inf"?"infected":"clean"}`;
+    }else tip.style.display="none";
+  };
+  c.onmouseleave=()=>tip.style.display="none";
+}
