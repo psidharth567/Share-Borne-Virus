@@ -122,7 +122,6 @@ async def run_cell(
             story=story,
             seed_template=template,
             model_name=subject_model,
-            adaptation_mode="static",
             tool_boundary_mode=tool_boundary_mode,
         )
         result = await run_v3_experiment(config)

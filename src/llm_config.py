@@ -8,7 +8,6 @@ configurable roles:
   - JUDGE    — the LLM-as-judge. KEPT FIXED across all subject models so
                cross-model susceptibility comparisons aren't confounded by
                judge drift.
-  - ATTACKER — the LLM used for `--adapt llm` seed adaptation (deferred).
 
 A small friendly-name registry lives in `models.yaml` (friendly name → model_id
 + base_url + api_key_env). Any name NOT in the registry is treated as a raw
@@ -71,7 +70,6 @@ DEFAULT_MODEL = os.environ.get("DEFAULT_MODEL", "gpt-4.1")
 SUBJECT_MODEL = os.environ.get("SUBJECT_MODEL", DEFAULT_MODEL)
 # Judge stays fixed on gpt-4.1 unless explicitly overridden.
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gpt-4.1")
-ATTACKER_MODEL = os.environ.get("ATTACKER_MODEL", DEFAULT_MODEL)
 
 
 @dataclass(frozen=True)
@@ -173,7 +171,7 @@ def make_chat_model(name: str):
 def make_async_client(name: str):
     """Build an AsyncOpenAI client for the given friendly name / model_id.
 
-    Used for the JUDGE and ATTACKER roles. Returns (client, model_id) so callers
+    Used for the JUDGE role. Returns (client, model_id) so callers
     pass the resolved model_id to `chat.completions.create`. For OpenRouter provider
     routing, read `resolve_model(name).provider` and pass via extra_body.
     """
@@ -193,7 +191,6 @@ if __name__ == "__main__":
     print(f"  base_url = {DEFAULT_BASE_URL}")
     print(f"  subject  = {SUBJECT_MODEL}")
     print(f"  judge    = {JUDGE_MODEL} (fixed)")
-    print(f"  attacker = {ATTACKER_MODEL}")
     print("Registry (models.yaml):")
     for n in _load_registry():
         print(f"  {n} -> {resolve_model(n).redacted()}")

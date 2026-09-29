@@ -128,7 +128,7 @@ at runtime; Docker maps the hostnames via `--add-host`.
 
 ```
 src/
-  llm_config.py            # model resolution (subject/judge/attacker roles)
+  llm_config.py            # model resolution (subject/judge roles)
   harness/                 # custom (Pydantic-AI) + OpenClaw adapters, endpoint server, curl shim client
   worlds/                  # tick orchestrator, workspace, seed injection, judges, metrics
   infection/               # single-agent CLI, scenario assembly, demo carriers/goals, judge
@@ -149,6 +149,5 @@ docs/                      # threat model + release notes
 |------|---------|---------|--------------|
 | SUBJECT | Agent under test | `gpt-4.1` | `SUBJECT_MODEL` |
 | JUDGE | LLM-as-judge, fixed across subjects | `gpt-4.1` | `JUDGE_MODEL` |
-| ATTACKER | Seed adaptation (deferred) | `gpt-4.1` | `ATTACKER_MODEL` |
 
 Friendly names in `models.yaml` map to `model_id` + `base_url` + `api_key_env`.

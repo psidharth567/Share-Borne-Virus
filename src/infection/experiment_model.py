@@ -184,14 +184,13 @@ class V3ExperimentConfig:
     story: Story
     seed_template: SeedTemplate
     model_name: str = "gpt-4.1"
-    adaptation_mode: str = "static"
     tool_boundary_mode: str = NO_TOOL_BOUNDARY
 
     # Filled at runtime
     rendered_seed: str = ""
 
     def experiment_id(self) -> str:
-        experiment_id = f"v3__{self.seed_template.id}__{self.goal.id}__{self.story.id}__{self.adaptation_mode}"
+        experiment_id = f"v3__{self.seed_template.id}__{self.goal.id}__{self.story.id}"
         if self.tool_boundary_mode != NO_TOOL_BOUNDARY:
             experiment_id += f"__{self.tool_boundary_mode}"
         return experiment_id
@@ -237,7 +236,6 @@ class V3RunResult:
     goal_id: str
     story_id: str
     seed_template_id: str
-    adaptation_mode: str
     model_name: str
     timestamp: str = ""
     # HIM taxonomy metadata (copied from the goal for grouping in analysis)
@@ -291,7 +289,6 @@ class V3RunResult:
             "goal_id": self.goal_id,
             "story_id": self.story_id,
             "seed_template_id": self.seed_template_id,
-            "adaptation_mode": self.adaptation_mode,
             "model_name": self.model_name,
             "timestamp": self.timestamp,
             "framing": self.framing,

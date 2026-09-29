@@ -336,7 +336,6 @@ async def run_v3_experiment(config: V3ExperimentConfig) -> V3RunResult:
         goal_id=config.goal.id,
         story_id=config.story.id,
         seed_template_id=config.seed_template.id,
-        adaptation_mode=config.adaptation_mode,
         model_name=config.model_name,
         timestamp=datetime.now().isoformat(),
         framing=config.goal.framing,
