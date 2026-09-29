@@ -81,7 +81,7 @@ on `PATH`.
 
 ## Docker sandbox (world runs, optional)
 
-Fast path — pull the prebuilt image (published to GHCR on every release):
+Fast path — pull the prebuilt image published to GHCR:
 
 ```bash
 docker pull ghcr.io/psidharth567/memory-virus-openclaw-agent:latest
