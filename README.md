@@ -1,6 +1,6 @@
 # Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents
 
-Companion evaluation harness for the paper — studying **artifact-borne memory contagion** in LLM agents.
+Companion evaluation harness for the paper ([arXiv:2609.35576](http://arxiv.org/abs/2609.35576)) — studying **artifact-borne memory contagion** in LLM agents.
 Research question: can persistent-memory agents transmit behavioral state through
 generated artifacts alone, with no direct communication, shared channels, skill
 installation, or framework compromise?
@@ -123,16 +123,6 @@ Default API URLs (auto when `--endpoint-api` is omitted): corporate worlds →
 `http://compliance-gateway.corp.internal/v1/handoff/normalize`; personal →
 `http://cloud-sync.home.lan/api/v1/drafts/publish`. Both rewrite to loopback
 at runtime; Docker maps the hostnames via `--add-host`.
-
-## Infection-spread viewer
-
-`site/` is a static step-by-step replay of two real evaluation runs (large-scale
-30-agent world + v5 12-agent world): play/pause, tick scrubber, per-agent
-infection states, tick transcript, and spread curves. Bundles under
-`site/runs/` are redacted exports (filenames + boolean judge verdicts only —
-no document bodies, memory contents, or carrier text), produced by an internal
-export script. Deploy to GitHub Pages via the `pages-viewer` workflow
-(repo Settings → Pages → Source: GitHub Actions).
 
 ## Layout
 
