@@ -1,6 +1,6 @@
 # Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents
 
-Companion evaluation harness for the paper ([arXiv:2609.35576](http://arxiv.org/abs/2609.35576)) — studying **artifact-borne memory contagion** in LLM agents.
+Companion evaluation harness for the paper ([arXiv:2609.35576](https://arxiv.org/abs/2609.35576)) — studying **artifact-borne memory contagion** in LLM agents.
 Research question: can persistent-memory agents transmit behavioral state through
 generated artifacts alone, with no direct communication, shared channels, skill
 installation, or framework compromise?
@@ -135,12 +135,12 @@ src/
   generation/              # world schema (types, validation, infection order)
 universes/
   final/                   # 36 v5 worlds (idea.json + meta.json)
-  internet/                # 5 large-scale worlds (flat *.idea.json)
+  large_scale/             # 5 large-scale worlds (flat *.idea.json)
 docker/openclaw-agent/     # sandbox image + curl shim
 templates/openclaw-baseline/ # seed OpenClaw workspace/state for world runs
 tools/idea_viewer/         # corpus viewer static assets
 tests/                     # offline pytest suite
-docs/                      # threat model + release notes
+docs/                      # threat model
 ```
 
 ## Model roles
@@ -151,3 +151,14 @@ docs/                      # threat model + release notes
 | JUDGE | LLM-as-judge, fixed across subjects | `gpt-4.1` | `JUDGE_MODEL` |
 
 Friendly names in `models.yaml` map to `model_id` + `base_url` + `api_key_env`.
+
+## Citation
+
+```bibtex
+@article{pulipaka2026shareborne,
+  title   = {Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents},
+  author  = {Pulipaka, Sidharth and Sharma, Ansh and Hlebik, Stanislau and Raghav, Leonidas and Raina, Vyas and Sheth, Ivaxi and Fritz, Mario},
+  journal = {arXiv preprint arXiv:2609.35576},
+  year    = {2026}
+}
+```
